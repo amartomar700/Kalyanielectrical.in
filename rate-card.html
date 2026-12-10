@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Standard Rate Card &amp; PDF Download | Kalyani Electrical — kalyanielectrical.in</title>
-  <meta name="description" content="Submit a quick inquiry to unlock and download the official Kalyani Electrical Standard Work Rate Card PDF (Gold, Silver & Bronze Plans) for Pune & Maharashtra." />
+  <meta name="description" content="Submit a quick inquiry to unlock and download the official Kalyani Electrical Standard Work Rate Card PDF (Without Material, With Material, or Both) for Pune & Maharashtra." />
 
   <!-- Favicons & App Manifest -->
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -186,7 +186,7 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- MAIN CONTENT: INTERACTIVE STANDARD WORK RATE CARD & PDF DOWNLOAD        -->
+  <!-- MAIN CONTENT: INTERACTIVE STANDARD WORK RATE CARD (WITHOUT / WITH / BOTH)-->
   <!-- ======================================================================= -->
   <main class="pt-20 flex-grow bg-subtle-grid relative z-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
@@ -213,7 +213,7 @@
         </div>
       </div>
 
-      <!-- STEP 1: CLIENT & PROJECT ENQUIRY FORM (UNLOCKS RATE CARD & PDF) -->
+      <!-- STEP 1: CLIENT & PROJECT ENQUIRY FORM (3 SUBMIT & DOWNLOAD OPTIONS) -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg mb-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center gap-3">
@@ -223,7 +223,7 @@
                 Enter Client &amp; Site Details to Unlock Rate Card PDF
               </h2>
               <p data-i18n="step1_desc" class="text-xs text-slate-500 dark:text-slate-400">
-                Fill your basic project details below—the complete 22-item rate table and PDF download button will appear immediately.
+                Fill your project details below and choose Without Material, With Material, or Both Rate Cards to download immediately.
               </p>
             </div>
           </div>
@@ -232,7 +232,7 @@
           </span>
         </div>
 
-        <form id="enquiryForm" onsubmit="unlockRateCard(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form id="enquiryForm" onsubmit="event.preventDefault(); unlockRateCard('both');" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label data-i18n="lbl_client_name" class="block text-[11px] font-extrabold uppercase tracking-wider text-ke-navy dark:text-slate-300 mb-1">Client Name *</label>
             <input id="clientName" required placeholder="Enter Client / Customer Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ke-navy" />
@@ -263,14 +263,45 @@
             <textarea id="address" rows="2" placeholder="Complete Site Postal Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ke-navy"></textarea>
           </div>
 
-          <div class="sm:col-span-2 pt-1 flex flex-wrap items-center justify-between gap-3">
-            <button type="submit" id="unlockSubmitBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-ke-navy hover:bg-ke-navyDark text-white font-bold text-sm shadow-lg shadow-ke-navy/20 flex items-center justify-center gap-2 transition-all touch-manipulation">
-              <i data-lucide="unlock" class="w-4 h-4 text-amber-300"></i>
-              <span data-i18n="btn_unlock">Submit Enquiry &amp; Download Rate Card PDF</span>
-            </button>
-            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 touch-manipulation">
-              Reset Form
-            </button>
+          <!-- 3 SUBMIT & DOWNLOAD OPTIONS -->
+          <div class="sm:col-span-2 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span data-i18n="choose_option_lbl" class="text-xs font-extrabold uppercase tracking-wider text-ke-navy dark:text-amber-300">
+                Select Rate Card Option to Submit &amp; Download:
+              </span>
+              <button type="button" onclick="resetForm()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 touch-manipulation">
+                Reset Form
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="submitOptionsGrid">
+              <!-- Option 1: Without Material -->
+              <button type="button" onclick="unlockRateCard('without')" class="unlock-opt-btn px-4 py-3.5 rounded-2xl bg-ke-navy hover:bg-ke-navyDark text-white font-bold text-xs sm:text-sm shadow-lg shadow-ke-navy/20 flex flex-col items-center justify-center text-center gap-1 transition-all touch-manipulation border-2 border-transparent hover:border-amber-400">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="wrench" class="w-4 h-4 text-amber-300"></i>
+                  <span data-i18n="btn_opt_without">Submit &amp; Download Without Material</span>
+                </span>
+                <span class="text-[10px] font-medium text-slate-300">Labour Only (Max 35% Discount)</span>
+              </button>
+
+              <!-- Option 2: With Material -->
+              <button type="button" onclick="unlockRateCard('with')" class="unlock-opt-btn px-4 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-ke-navy font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex flex-col items-center justify-center text-center gap-1 transition-all touch-manipulation border-2 border-transparent hover:border-ke-navy">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="package-check" class="w-4 h-4 text-ke-navy"></i>
+                  <span data-i18n="btn_opt_with">Submit &amp; Download With Material</span>
+                </span>
+                <span class="text-[10px] font-bold text-ke-navy/80">Material + Labour (Max 10% Discount)</span>
+              </button>
+
+              <!-- Option 3: Both Rate Cards -->
+              <button type="button" onclick="unlockRateCard('both')" class="unlock-opt-btn px-4 py-3.5 rounded-2xl bg-ke-red hover:bg-ke-redDark text-white font-bold text-xs sm:text-sm shadow-lg shadow-ke-red/20 flex flex-col items-center justify-center text-center gap-1 transition-all touch-manipulation border-2 border-transparent hover:border-amber-300">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="layers" class="w-4 h-4 text-amber-200"></i>
+                  <span data-i18n="btn_opt_both">Submit &amp; Download Both Rate Cards</span>
+                </span>
+                <span class="text-[10px] font-medium text-red-100">Without + With Material Combined</span>
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -278,73 +309,156 @@
       <!-- STEP 2: UNLOCKED RATE CARD SECTION (HIDDEN UNTIL ENQUIRY SUBMITTED) -->
       <div id="unlocked-rate-section" class="hidden space-y-6">
 
-        <!-- Instant Download & WhatsApp Action Banner -->
-        <div class="bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="file-check-2" class="w-6 h-6"></i>
+        <!-- Instant Download & WhatsApp Action Banner + Quick Mode Switcher -->
+        <div class="bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 id="unlockedMainTitle" data-i18n="unlocked_title" class="font-display font-extrabold text-lg text-emerald-900 dark:text-emerald-200">
+                  Rate Card Unlocked! Ready to Download PDF
+                </h3>
+                <p id="unlockedSubDesc" data-i18n="unlocked_sub" class="text-xs text-emerald-800 dark:text-emerald-300">
+                  Adjust authorized discount below and click <strong>Download / Save PDF</strong>.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 data-i18n="unlocked_title" class="font-display font-extrabold text-lg text-emerald-900 dark:text-emerald-200">
-                Rate Card Unlocked! Ready to Download PDF
-              </h3>
-              <p data-i18n="unlocked_sub" class="text-xs text-emerald-800 dark:text-emerald-300">
-                Adjust authorized discount tier below (up to 35%) and click <strong>Print / Save Rate Card PDF</strong>.
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+              <button type="button" onclick="printQuotation()" class="flex-1 md:flex-initial px-5 py-3 rounded-xl bg-ke-red hover:bg-ke-redDark text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all touch-manipulation">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span data-i18n="btn_download_pdf">Download / Save PDF</span>
+              </button>
+              <button type="button" onclick="sendToWhatsApp()" class="flex-1 md:flex-initial px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all touch-manipulation">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span data-i18n="btn_send_wa">Send on WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Switcher Bar inside Unlocked Section -->
+          <div class="pt-3 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">Active View / PDF Mode:</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="view-pill-without" onclick="switchActiveMode('without')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                1. Without Material (Labour Only)
+              </button>
+              <button type="button" id="view-pill-with" onclick="switchActiveMode('with')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                2. With Material (Material + Labour)
+              </button>
+              <button type="button" id="view-pill-both" onclick="switchActiveMode('both')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                3. Both Rate Cards
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SECTION A: WITHOUT MATERIAL RATE CARD (MAX 35% DISCOUNT)        -->
+        <!-- =============================================================== -->
+        <div id="section-without-material" class="space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-ke-navy text-white text-xs font-extrabold uppercase tracking-wider">
+                Part A • Without Material (Labour Only) Rate Card
+              </span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">22 Standard Work Items</span>
+            </div>
+
+            <div class="bg-blue-50/80 dark:bg-slate-800 border-2 border-dashed border-ke-navy dark:border-blue-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+              <label for="discountWithout" class="text-sm font-extrabold text-ke-navy dark:text-white flex items-center gap-2">
+                <span>Discount Percentage (Without Material):</span>
+                <span class="px-2 py-0.5 rounded bg-ke-red text-white text-[10px] font-bold">Max Limit: 35%</span>
+              </label>
+              <div class="flex items-center gap-2 font-extrabold text-ke-navy dark:text-white">
+                <input id="discountWithout" type="number" min="0" max="35" step="1" value="0" oninput="validateWithoutDiscount()"
+                       class="w-24 px-3 py-1.5 text-center text-base font-extrabold rounded-xl border-2 border-ke-navy bg-white dark:bg-slate-900 text-ke-navy dark:text-white focus:outline-none" />
+                <span>%</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Gold / Silver / Bronze Plan Banner -->
+            <div id="planBannerWithout" class="p-4 rounded-2xl plan-gold transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span id="planTitleWithout" class="font-display font-extrabold text-base">🥇 Gold Plan – Premium Enterprise &amp; Luxury</span>
+                <span id="planDiscBadgeWithout" class="plan-disc-badge px-2.5 py-1 rounded-md text-xs font-extrabold">Discount: 0% – 10%</span>
+              </div>
+              <p id="planDescWithout" class="text-xs font-semibold">
+                Suitable for Commercial Malls, IT Sector Offices, Luxury Villas, Showrooms &amp; High-End Projects.
               </p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-            <button type="button" onclick="printQuotation()" class="flex-1 md:flex-initial px-5 py-3 rounded-xl bg-ke-red hover:bg-ke-redDark text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all touch-manipulation">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span data-i18n="btn_download_pdf">Download / Save PDF</span>
-            </button>
-            <button type="button" onclick="sendToWhatsApp()" class="flex-1 md:flex-initial px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all touch-manipulation">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span data-i18n="btn_send_wa">Send on WhatsApp</span>
-            </button>
+
+          <!-- 22-Item Without Material Rate Table -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-ke-navy text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-3 text-center w-14">S.No.</th>
+                    <th class="py-3.5 px-4">Work Description (Without Material)</th>
+                    <th class="py-3.5 px-3 text-center w-24">Unit</th>
+                    <th class="py-3.5 px-4 text-right w-32">Rate (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsWithout" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <!-- Discount Tier Selector Box -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="bg-blue-50/80 dark:bg-slate-800 border-2 border-dashed border-ke-navy dark:border-blue-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
-            <label for="discount" class="text-sm font-extrabold text-ke-navy dark:text-white flex items-center gap-2">
-              <span>Discount Percentage:</span>
-              <span class="px-2 py-0.5 rounded bg-ke-red text-white text-[10px] font-bold">Max Limit: 35%</span>
-            </label>
-            <div class="flex items-center gap-2 font-extrabold text-ke-navy dark:text-white">
-              <input id="discount" type="number" min="0" max="35" step="1" value="0" oninput="validateAndApplyDiscount()"
-                     class="w-24 px-3 py-1.5 text-center text-base font-extrabold rounded-xl border-2 border-ke-navy bg-white dark:bg-slate-900 text-ke-navy dark:text-white focus:outline-none" />
-              <span>%</span>
+        <!-- =============================================================== -->
+        <!-- SECTION B: WITH MATERIAL RATE CARD (MAX 10% DISCOUNT)           -->
+        <!-- =============================================================== -->
+        <div id="section-with-material" class="space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500 text-ke-navy text-xs font-extrabold uppercase tracking-wider">
+                Part B • With Material (Material + Labour) Rate Card
+              </span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">17 Turnkey Material + Work Items</span>
+            </div>
+
+            <div class="bg-amber-50/80 dark:bg-slate-800 border-2 border-dashed border-amber-500 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+              <label for="discountWith" class="text-sm font-extrabold text-ke-navy dark:text-white flex items-center gap-2">
+                <span>Discount Percentage (With Material):</span>
+                <span class="px-2 py-0.5 rounded bg-ke-red text-white text-[10px] font-bold">Max Limit: 10%</span>
+              </label>
+              <div class="flex items-center gap-2 font-extrabold text-ke-navy dark:text-white">
+                <input id="discountWith" type="number" min="0" max="10" step="1" value="0" oninput="validateWithDiscount()"
+                       class="w-24 px-3 py-1.5 text-center text-base font-extrabold rounded-xl border-2 border-amber-500 bg-white dark:bg-slate-900 text-ke-navy dark:text-white focus:outline-none" />
+                <span>%</span>
+              </div>
+            </div>
+
+            <!-- With Material Plan Banner (0% - 10% Cap) -->
+            <div class="p-4 rounded-2xl plan-gold transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-display font-extrabold text-base">🥇 Gold Plan – Turnkey With-Material Execution</span>
+                <span id="planDiscBadgeWith" class="plan-disc-badge px-2.5 py-1 rounded-md text-xs font-extrabold">Discount: 0% – 10% Max</span>
+              </div>
+              <p class="text-xs font-semibold">
+                Inclusive of ISI-standard electrical, networking &amp; HD CCTV materials with complete installation and testing.
+              </p>
             </div>
           </div>
 
-          <!-- Dynamic Gold / Silver / Bronze Plan Banner -->
-          <div id="planBanner" class="p-4 rounded-2xl plan-gold transition-all">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <span id="planTitle" class="font-display font-extrabold text-base">🥇 Gold Plan – Premium Enterprise &amp; Luxury</span>
-              <span id="planDiscBadge" class="plan-disc-badge px-2.5 py-1 rounded-md text-xs font-extrabold">Discount: 0% – 10%</span>
+          <!-- 17-Item With Material Rate Table -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-ke-navy text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-3 text-center w-14">S.No.</th>
+                    <th class="py-3.5 px-4">Description of Material &amp; Work (With Material)</th>
+                    <th class="py-3.5 px-3 text-center w-24">Unit</th>
+                    <th class="py-3.5 px-4 text-right w-36">Rate (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsWith" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm"></tbody>
+              </table>
             </div>
-            <p id="planDesc" class="text-xs font-semibold">
-              Suitable for Commercial Malls, IT Sector Offices, Luxury Villas, Showrooms &amp; High-End Projects.
-            </p>
-          </div>
-        </div>
-
-        <!-- 22-Item Rate Table -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left">
-              <thead>
-                <tr class="bg-ke-navy text-white text-xs uppercase tracking-wider">
-                  <th class="py-3.5 px-3 text-center w-14">S.No.</th>
-                  <th class="py-3.5 px-4">Work Description</th>
-                  <th class="py-3.5 px-3 text-center w-24">Unit</th>
-                  <th class="py-3.5 px-4 text-right w-32">Rate (₹)</th>
-                </tr>
-              </thead>
-              <tbody id="items" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm"></tbody>
-            </table>
           </div>
         </div>
 
@@ -353,7 +467,7 @@
           <div class="flex flex-wrap items-center justify-center gap-3">
             <button type="button" onclick="printQuotation()" class="px-6 py-3.5 rounded-xl bg-ke-red hover:bg-ke-redDark text-white font-extrabold text-sm shadow-md flex items-center gap-2 touch-manipulation">
               <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>Print / Save Rate Card PDF</span>
+              <span id="bottomPdfBtnText">Print / Save Rate Card PDF</span>
             </button>
             <button type="button" onclick="sendToWhatsApp()" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md flex items-center gap-2 touch-manipulation">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -361,23 +475,7 @@
             </button>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-ke-navy text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            <strong class="text-ke-navy dark:text-white block mb-1.5">Terms &amp; Conditions:</strong>
-            <ol class="list-decimal pl-5 space-y-1">
-              <li>Rates are strictly for complete electrical, CCTV &amp; networking labour work only without material.</li>
-              <li>All electrical materials, fixtures, pipes, and wires to be provided by the client.</li>
-              <li>Project execution and site supervision are categorized by approved discount tier:
-                <strong>Gold (0–10%): Commercial Mall, IT Office, Luxury Villa</strong> |
-                <strong>Silver (11–20%): Bungalow, Duplex Flat</strong> |
-                <strong>Bronze (21–35%): Small/Medium Shop, 1/2 BHK Flat</strong>.
-              </li>
-              <li>Additional points or items outside this list will be charged separately as per agreed unit rates.</li>
-              <li>Work execution timeline commences strictly from the agreed <strong>Target Project Start Date</strong> subject to material availability.</li>
-              <li>Material payment shall be payable in advance; Labour payment made as per work progress.</li>
-              <li>Authorized commercial discount is strictly capped at 35% maximum.</li>
-              <li>Rates are valid for 30 days from issuance.</li>
-            </ol>
-          </div>
+          <div id="termsContainer" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-ke-navy text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
         </div>
 
       </div>
@@ -488,12 +586,13 @@
   </footer>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT: AUTO SHEET ENQUIRY SYNC, 22-ITEM RATES & PDF PRINT         -->
+  <!-- JAVASCRIPT: 3-OPTION ENQUIRY SYNC, WITHOUT/WITH/BOTH RATES & PDF PRINT  -->
   <!-- ======================================================================= -->
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUw6DPxou-kW33GLXtR1-YJa43JC_LcruFg8LuP-9beDOpfRbV6hqfqfLnkQB_rBwCgw/exec';
 
-    const services = [
+    // 1. WITHOUT MATERIAL (22 Items — Max 35% Discount)
+    const withoutMaterialServices = [
       ["Light Point – Conduit piping, saddle clamp, 1.0 Sq.mm wiring, termination & testing", "Nos", 525.00],
       ["Light Fitting – Panel, COB, Wall, Tube Light fitting", "Nos", 150.00],
       ["LED Profile Light – Cutting, jointing, mounting, strip installation & testing", "Mtr", 225.00],
@@ -518,17 +617,57 @@
       ["CCTV System Testing & Commissioning", "Job", 900.00]
     ];
 
-    const tbody = document.getElementById("items");
-    services.forEach((item, index) => {
+    // 2. WITH MATERIAL (17 Items — Max 10% Discount)
+    const withMaterialServices = [
+      ["Light Point – Conduit pipe, saddle clamp, 1.0 Sq.mm wire, termination & testing (With Material)", "Nos", 750.00],
+      ["Light Fitting – Panel, COB, Wall light, Tube light fitting (With Material)", "Nos", 650.00],
+      ["LED Profile Light (With Material)", "Mtr", 250.00],
+      ["Socket Point (6 Amp to 10 Amp) – Socket with switch, wiring & testing", "Point", 1100.00],
+      ["Switchboard Circuit – 1.5 Sq.mm circuit wiring & balancing", "Nos", 900.00],
+      ["Power Socket Point (16 Amp to 20 Amp) – Dedicated power wiring & testing with switch socket", "Point", 1250.00],
+      ["AC Outdoor Isolator Point – Isolator fixing, cable termination & safety testing", "Point", 1500.00],
+      ["UPS Power Point – UPS supply wiring, socket & testing", "Point", 750.00],
+      ["Two-Way Switching Point – Wiring, switches & functional testing", "Point", 900.00],
+      ["Telephone / Intercom Point – Conduit pipe, cable routing & termination", "Point", 650.00],
+      ["LAN Networking Point – CAT6 cable laying & testing (Up to 20 Meter)", "Point", 1050.00],
+      ["RJ45 Crimping & Outlet Plate – Termination & connectivity testing", "Point", 225.00],
+      ["Server Rack Fixing", "Nos", "Depend on size"],
+      ["Patch Panel Termination – Labeling, dressing & testing", "Nos", 2550.00],
+      ["Network Rack Cable Management", "Nos", 1500.00],
+      ["Camera Point – CCTV camera point cable laying, termination & connector fixing with HD Camera 1080p 2 MP", "Point", 1650.00],
+      ["NVR / DVR Installation & Configuration (4 Channel to up to 8 Channel)", "Nos", 6000.00]
+    ];
+
+    let activeRateMode = 'without'; // 'without' | 'with' | 'both'
+
+    // Populate Without Material Table
+    const tbodyWithout = document.getElementById("itemsWithout");
+    withoutMaterialServices.forEach((item, index) => {
       const row = document.createElement("tr");
       row.className = "hover:bg-slate-50 dark:hover:bg-slate-800/50";
       row.innerHTML = `
         <td class="py-2.5 px-3 text-center font-bold">${index + 1}</td>
         <td class="py-2.5 px-4">${item[0]}</td>
         <td class="py-2.5 px-3 text-center font-medium">${item[1]}</td>
-        <td class="rate-cell py-2.5 px-4 text-right font-extrabold text-ke-navy dark:text-amber-300" data-base-rate="${item[2]}">₹ ${item[2].toFixed(2)}</td>
+        <td class="rate-cell-without py-2.5 px-4 text-right font-extrabold text-ke-navy dark:text-amber-300" data-base-rate="${item[2]}">₹ ${item[2].toFixed(2)}</td>
       `;
-      tbody.appendChild(row);
+      tbodyWithout.appendChild(row);
+    });
+
+    // Populate With Material Table
+    const tbodyWith = document.getElementById("itemsWith");
+    withMaterialServices.forEach((item, index) => {
+      const row = document.createElement("tr");
+      row.className = "hover:bg-slate-50 dark:hover:bg-slate-800/50";
+      const isNumeric = typeof item[2] === "number";
+      const initialText = isNumeric ? `₹ ${item[2].toFixed(2)}` : item[2];
+      row.innerHTML = `
+        <td class="py-2.5 px-3 text-center font-bold">${index + 1}</td>
+        <td class="py-2.5 px-4">${item[0]}</td>
+        <td class="py-2.5 px-3 text-center font-medium">${item[1]}</td>
+        <td class="rate-cell-with py-2.5 px-4 text-right font-extrabold text-ke-navy dark:text-amber-300" data-base-rate="${item[2]}" data-is-numeric="${isNumeric}">${initialText}</td>
+      `;
+      tbodyWith.appendChild(row);
     });
 
     async function saveEnquiryToGoogleSheet(enquiryData) {
@@ -552,8 +691,17 @@
       }
     }
 
-    async function unlockRateCard(event) {
-      event.preventDefault();
+    async function unlockRateCard(selectedMode) {
+      const form = document.getElementById("enquiryForm");
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const modeLabelMap = {
+        without: "Without Material Rate Card (Labour Only)",
+        with: "With Material Rate Card (Material + Labour)",
+        both: "Both Rate Cards (Without + With Material)"
+      };
 
       const enquiryData = {
         timestamp: new Date().toLocaleString('en-IN'),
@@ -563,30 +711,81 @@
         startDate: document.getElementById("startDate").value || "Immediate / To be decided",
         location: document.getElementById("location").value.trim(),
         fullAddress: document.getElementById("address").value.trim() || "-",
+        rateCardType: modeLabelMap[selectedMode] || selectedMode,
         source: "https://kalyanielectrical.in/rate-card.html"
       };
 
-      const btn = document.getElementById("unlockSubmitBtn");
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span>Saving Enquiry &amp; Unlocking...</span>`;
+      const buttons = document.querySelectorAll(".unlock-opt-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      const badge = document.getElementById("status-badge");
+      badge.className = "px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5";
+      badge.innerHTML = `<span>Saving Enquiry &amp; Preparing PDF...</span>`;
 
       await saveEnquiryToGoogleSheet(enquiryData);
 
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
+      buttons.forEach(b => b.disabled = false);
 
       const section = document.getElementById("unlocked-rate-section");
-      const badge = document.getElementById("status-badge");
       section.classList.remove("hidden");
+
       badge.className = "px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5";
       badge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> <span>Saved to Sheet &amp; Unlocked</span>`;
+
+      switchActiveMode(selectedMode);
       if (window.lucide) lucide.createIcons();
-      validateAndApplyDiscount();
       section.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function getPlanDetails(disc) {
+    function switchActiveMode(mode) {
+      activeRateMode = mode;
+      const secWithout = document.getElementById("section-without-material");
+      const secWith = document.getElementById("section-with-material");
+
+      const pillWithout = document.getElementById("view-pill-without");
+      const pillWith = document.getElementById("view-pill-with");
+      const pillBoth = document.getElementById("view-pill-both");
+
+      const activeClasses = ["bg-ke-navy", "text-white", "border-ke-navy"];
+      const inactiveClasses = ["bg-white", "dark:bg-slate-900", "text-slate-700", "dark:text-slate-300", "border-slate-300", "dark:border-slate-700"];
+
+      [pillWithout, pillWith, pillBoth].forEach(p => {
+        p.classList.remove(...activeClasses);
+        p.classList.add(...inactiveClasses);
+      });
+
+      if (mode === 'without') {
+        secWithout.classList.remove("hidden");
+        secWith.classList.add("hidden");
+        pillWithout.classList.remove(...inactiveClasses);
+        pillWithout.classList.add(...activeClasses);
+        document.getElementById("unlockedMainTitle").innerText = "Without-Material Rate Card Unlocked! Ready to Download PDF";
+        document.getElementById("unlockedSubDesc").innerHTML = "Adjust authorized discount below (up to 35% max) and click <strong>Download / Save PDF</strong>.";
+        document.getElementById("bottomPdfBtnText").innerText = "Print / Save Without-Material PDF";
+      } else if (mode === 'with') {
+        secWithout.classList.add("hidden");
+        secWith.classList.remove("hidden");
+        pillWith.classList.remove(...inactiveClasses);
+        pillWith.classList.add(...activeClasses);
+        document.getElementById("unlockedMainTitle").innerText = "With-Material Rate Card Unlocked! Ready to Download PDF";
+        document.getElementById("unlockedSubDesc").innerHTML = "Adjust authorized discount below (up to 10% max for With Material) and click <strong>Download / Save PDF</strong>.";
+        document.getElementById("bottomPdfBtnText").innerText = "Print / Save With-Material PDF";
+      } else {
+        secWithout.classList.remove("hidden");
+        secWith.classList.remove("hidden");
+        pillBoth.classList.remove(...inactiveClasses);
+        pillBoth.classList.add(...activeClasses);
+        document.getElementById("unlockedMainTitle").innerText = "Both Rate Cards (Without + With Material) Unlocked!";
+        document.getElementById("unlockedSubDesc").innerHTML = "Both rate tables are ready below. Click <strong>Download / Save PDF</strong> to save both in one PDF.";
+        document.getElementById("bottomPdfBtnText").innerText = "Print / Save Both Rate Cards PDF";
+      }
+
+      validateWithoutDiscount();
+      validateWithDiscount();
+      renderTermsBox();
+    }
+
+    function getWithoutPlanDetails(disc) {
       if (disc <= 10) {
         return {
           title: "🥇 Gold Plan – Premium Enterprise & Luxury",
@@ -611,8 +810,8 @@
       }
     }
 
-    function validateAndApplyDiscount() {
-      const discInput = document.getElementById("discount");
+    function validateWithoutDiscount() {
+      const discInput = document.getElementById("discountWithout");
       let val = parseFloat(discInput.value);
       if (isNaN(val) || val < 0) {
         discInput.value = 0;
@@ -622,28 +821,111 @@
         val = 35;
       }
 
-      const plan = getPlanDetails(val);
-      const banner = document.getElementById("planBanner");
+      const plan = getWithoutPlanDetails(val);
+      const banner = document.getElementById("planBannerWithout");
       banner.className = `p-4 rounded-2xl transition-all ${plan.class}`;
-      document.getElementById("planTitle").innerText = plan.title;
-      document.getElementById("planDiscBadge").innerText = plan.badge;
-      document.getElementById("planDesc").innerText = plan.desc;
+      document.getElementById("planTitleWithout").innerText = plan.title;
+      document.getElementById("planDiscBadgeWithout").innerText = plan.badge;
+      document.getElementById("planDescWithout").innerText = plan.desc;
 
       const multiplier = (100 - val) / 100;
-      document.querySelectorAll("#items tr").forEach(row => {
-        const rateCell = row.querySelector(".rate-cell");
+      document.querySelectorAll("#itemsWithout tr").forEach(row => {
+        const rateCell = row.querySelector(".rate-cell-without");
         if (!rateCell) return;
         const baseRate = parseFloat(rateCell.dataset.baseRate);
         const effectiveRate = baseRate * multiplier;
         rateCell.innerText = "₹ " + effectiveRate.toFixed(2);
-        rateCell.dataset.currentRate = effectiveRate;
+        rateCell.dataset.currentRate = effectiveRate.toFixed(2);
       });
     }
 
+    function validateWithDiscount() {
+      const discInput = document.getElementById("discountWith");
+      let val = parseFloat(discInput.value);
+      if (isNaN(val) || val < 0) {
+        discInput.value = 0;
+        val = 0;
+      } else if (val > 10) {
+        discInput.value = 10;
+        val = 10;
+      }
+
+      document.getElementById("planDiscBadgeWith").innerText =
+        val > 0 ? `Authorized Discount: ${val}% (Max 10%)` : "Discount: 0% – 10% Max";
+
+      const multiplier = (100 - val) / 100;
+      document.querySelectorAll("#itemsWith tr").forEach(row => {
+        const rateCell = row.querySelector(".rate-cell-with");
+        if (!rateCell) return;
+        if (rateCell.dataset.isNumeric === "true") {
+          const baseRate = parseFloat(rateCell.dataset.baseRate);
+          const effectiveRate = baseRate * multiplier;
+          rateCell.innerText = "₹ " + effectiveRate.toFixed(2);
+          rateCell.dataset.currentRate = effectiveRate.toFixed(2);
+        } else {
+          rateCell.innerText = rateCell.dataset.baseRate;
+          rateCell.dataset.currentRate = rateCell.dataset.baseRate;
+        }
+      });
+    }
+
+    function renderTermsBox() {
+      const box = document.getElementById("termsContainer");
+      if (activeRateMode === 'without') {
+        box.innerHTML = `
+          <strong class="text-ke-navy dark:text-white block mb-1.5">Terms &amp; Conditions (Without Material — Labour Only):</strong>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Rates are strictly for complete electrical, CCTV &amp; networking labour work only without material.</li>
+            <li>All electrical materials, fixtures, pipes, and wires to be provided by the client.</li>
+            <li>Project execution and site supervision are categorized by approved discount tier:
+              <strong>Gold (0–10%): Commercial Mall, IT Office, Luxury Villa</strong> |
+              <strong>Silver (11–20%): Bungalow, Duplex Flat</strong> |
+              <strong>Bronze (21–35%): Small/Medium Shop, 1/2 BHK Flat</strong>.
+            </li>
+            <li>Additional points or items outside this list will be charged separately as per agreed unit rates.</li>
+            <li>Work execution timeline commences strictly from the agreed <strong>Target Project Start Date</strong> subject to material availability.</li>
+            <li>Material payment shall be payable in advance; Labour payment made as per work progress.</li>
+            <li>Authorized commercial discount is strictly capped at <strong>35% maximum</strong>.</li>
+            <li>Rates are valid for 30 days from issuance.</li>
+          </ol>
+        `;
+      } else if (activeRateMode === 'with') {
+        box.innerHTML = `
+          <strong class="text-ke-navy dark:text-white block mb-1.5">Terms &amp; Conditions (With Material):</strong>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Rates are inclusive of standard ISI-certified electrical, CCTV &amp; networking materials along with complete installation &amp; testing.</li>
+            <li>LAN CAT6 networking point rate covers cable laying up to <strong>20 meters per point</strong>; extra cable length will be charged as per actuals.</li>
+            <li>Server Rack Fixing rate depends on rack size (6U / 9U / 12U / 15U / 24U / 42U) and will be quoted as per requirement.</li>
+            <li>Additional points, hard disk drives (HDD), or items outside this list will be charged separately as per agreed unit rates.</li>
+            <li>Work execution timeline commences strictly from the agreed <strong>Target Project Start Date</strong> subject to advance confirmation.</li>
+            <li><strong>70% Material advance</strong> payable upon work order confirmation; balance 30% payable as per work progress.</li>
+            <li>Authorized commercial discount for With-Material work is strictly capped at <strong>10% maximum</strong>.</li>
+            <li>Rates are valid for 30 days from issuance.</li>
+          </ol>
+        `;
+      } else {
+        box.innerHTML = `
+          <strong class="text-ke-navy dark:text-white block mb-1.5">Terms &amp; Conditions (Without Material &amp; With Material):</strong>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li><strong>Without Material:</strong> Covers complete electrical, CCTV &amp; networking labour only; all materials provided by client (Max Discount: 35%).</li>
+            <li><strong>With Material:</strong> Inclusive of standard ISI-certified materials and complete installation &amp; testing (Max Discount: 10%).</li>
+            <li>LAN CAT6 With-Material rate covers cable laying up to <strong>20 meters per point</strong>; Server Rack Fixing depends on rack size.</li>
+            <li>Additional points, hard disk drives (HDD), or items outside this list will be charged separately as per agreed unit rates.</li>
+            <li>Work execution timeline commences strictly from the agreed <strong>Target Project Start Date</strong>.</li>
+            <li>For With-Material orders: 70% Material advance upon confirmation &amp; 30% as per progress.</li>
+            <li>Rates are valid for 30 days from issuance.</li>
+          </ol>
+        `;
+      }
+    }
+
     function sendToWhatsApp() {
-      validateAndApplyDiscount();
-      const discountPercent = parseFloat(document.getElementById("discount").value) || 0;
-      const plan = getPlanDetails(discountPercent);
+      validateWithoutDiscount();
+      validateWithDiscount();
+
+      const discWithout = parseFloat(document.getElementById("discountWithout").value) || 0;
+      const discWith = parseFloat(document.getElementById("discountWith").value) || 0;
+      const planWithout = getWithoutPlanDetails(discWithout);
 
       const clientName = document.getElementById("clientName").value.trim() || "Not Provided";
       const mobile = document.getElementById("mobile").value.trim() || "Not Provided";
@@ -652,43 +934,79 @@
       const location = document.getElementById("location").value.trim() || "Not Provided";
       const address = document.getElementById("address").value.trim() || "Not Provided";
 
-      let itemsSummary = "";
-      let count = 1;
-      document.querySelectorAll("#items tr").forEach(row => {
-        const fullName = row.children[1].innerText;
-        const shortName = fullName.split("–")[0].trim();
-        const unit = row.children[2].innerText;
-        const currentRate = parseFloat(row.querySelector(".rate-cell").dataset.currentRate);
-        itemsSummary += `${count}. *${shortName}* - ₹${currentRate.toFixed(2)} / ${unit}\n`;
-        count++;
-      });
+      let message = `*SERVICE & WORK RATE CARD*
+`;
+      message += `*Kalyani Electrical (kalyanielectrical.in)*
+`;
+      message += `📍 Tapodham, Warje, Pune – 411058
+`;
+      message += `📞 Amar: +91 8309642700 | Munal: +91 8329171435 | Vishal: +91 8087479681
 
-      let message = `*SERVICE & WORK RATE CARD*\n`;
-      message += `*Kalyani Electrical (kalyanielectrical.in)*\n`;
-      message += `📍 Tapodham, Warje, Pune – 411058\n`;
-      message += `📞 Amar: +91 8309642700 | Munal: +91 8329171435 | Vishal: +91 8087479681\n\n`;
-      message += `*Client & Project Details:*\n`;
-      message += `👤 *Client Name:* ${clientName}\n`;
-      message += `📞 *Phone:* ${mobile}\n`;
-      message += `🏗️ *Project:* ${site}\n`;
-      message += `📅 *Target Start Date:* ${startDate}\n`;
-      message += `🗺️ *Location:* ${location}\n`;
-      message += `📍 *Site Address:* ${address}\n\n`;
-      message += `🏆 *Execution Plan:* ${plan.title}\n`;
-      message += `🎯 *Project Scope:* ${plan.desc}\n`;
-      message += discountPercent > 0
-        ? `🏷️ *Authorized Discount:* ${discountPercent}% off (Max Limit: 35%)\n\n`
-        : `🏷️ *Standard List Rates (0% Discount)*\n\n`;
-      message += `*Approved Work Rates:*\n${itemsSummary}\n`;
-      message += `_Valid for 30 days from date of issuance._\n_© Kalyani Electrical. All Rights Reserved._`;
+`;
+      message += `*Client & Project Details:*
+`;
+      message += `👤 *Client Name:* ${clientName}
+`;
+      message += `📞 *Phone:* ${mobile}
+`;
+      message += `🏗️ *Project:* ${site}
+`;
+      message += `📅 *Target Start Date:* ${startDate}
+`;
+      message += `🗺️ *Location:* ${location}
+`;
+      message += `📍 *Site Address:* ${address}
 
+`;
+
+      if (activeRateMode === 'without' || activeRateMode === 'both') {
+        let listA = "";
+        let cA = 1;
+        document.querySelectorAll("#itemsWithout tr").forEach(row => {
+          const shortName = row.children[1].innerText.split("–")[0].trim();
+          const unit = row.children[2].innerText;
+          const rate = parseFloat(row.querySelector(".rate-cell-without").dataset.currentRate);
+          listA += `${cA++}. *${shortName}* - ₹${rate.toFixed(2)} / ${unit}
+`;
+        });
+        message += `🛠️ *1. WITHOUT MATERIAL (LABOUR ONLY)*
+`;
+        message += `Plan: ${planWithout.title} (${discWithout}% Discount)
+${listA}
+`;
+      }
+
+      if (activeRateMode === 'with' || activeRateMode === 'both') {
+        let listB = "";
+        let cB = 1;
+        document.querySelectorAll("#itemsWith tr").forEach(row => {
+          const shortName = row.children[1].innerText.split("–")[0].trim();
+          const unit = row.children[2].innerText;
+          const cell = row.querySelector(".rate-cell-with");
+          const isNum = cell.dataset.isNumeric === "true";
+          const rTxt = isNum ? `₹${parseFloat(cell.dataset.currentRate).toFixed(2)} / ${unit}` : cell.dataset.currentRate;
+          listB += `${cB++}. *${shortName}* - ${rTxt}
+`;
+        });
+        message += `📦 *2. WITH MATERIAL (MATERIAL + LABOUR)*
+`;
+        message += `Discount Applied: ${discWith}% (Max 10%)
+${listB}
+`;
+      }
+
+      message += `_Valid for 30 days from date of issuance._
+_© Kalyani Electrical. All Rights Reserved._`;
       window.open(`https://wa.me/918309642700?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     }
 
     function printQuotation() {
-      validateAndApplyDiscount();
-      const discountPercent = parseFloat(document.getElementById("discount").value) || 0;
-      const plan = getPlanDetails(discountPercent);
+      validateWithoutDiscount();
+      validateWithDiscount();
+
+      const discWithout = parseFloat(document.getElementById("discountWithout").value) || 0;
+      const discWith = parseFloat(document.getElementById("discountWith").value) || 0;
+      const planWithout = getWithoutPlanDetails(discWithout);
 
       const clientName = document.getElementById("clientName").value || "Client";
       const mobile = document.getElementById("mobile").value || "-";
@@ -698,21 +1016,180 @@
       const address = document.getElementById("address").value || "-";
       const curYear = new Date().getFullYear();
 
-      let rows = "";
-      let count = 1;
-      document.querySelectorAll("#items tr").forEach(row => {
-        const description = row.children[1].innerText;
-        const unit = row.children[2].innerText;
-        const currentRate = parseFloat(row.querySelector(".rate-cell").dataset.currentRate);
-        rows += `
+      const clientTableHtml = `
+        <table class="info">
           <tr>
-            <td style="text-align:center; font-weight:bold; padding:5px; border:1px solid #ccc; font-size:10.5px;">${count++}</td>
-            <td style="padding:5px; border:1px solid #ccc; font-size:10.5px;">${description}</td>
-            <td style="text-align:center; padding:5px; border:1px solid #ccc; font-size:10.5px;">${unit}</td>
-            <td style="text-align:right; font-weight:bold; padding:5px; border:1px solid #ccc; font-size:10.5px; color:#0d2c6c;">₹ ${currentRate.toFixed(2)}</td>
+            <td>Client Name</td><td>${clientName}</td>
+            <td>Expected Start Date</td><td><b>${startDate}</b></td>
           </tr>
+          <tr>
+            <td>Mobile</td><td>${mobile}</td>
+            <td>Project / Site</td><td>${site}</td>
+          </tr>
+          <tr>
+            <td>Location / Landmark</td><td colspan="3">${location}</td>
+          </tr>
+          <tr>
+            <td>Site Address</td><td colspan="3">${address}</td>
+          </tr>
+        </table>
+      `;
+
+      let pagesHtml = "";
+
+      // PAGE 1: WITHOUT MATERIAL
+      if (activeRateMode === 'without' || activeRateMode === 'both') {
+        let rowsWithout = "";
+        let c1 = 1;
+        document.querySelectorAll("#itemsWithout tr").forEach(row => {
+          const desc = row.children[1].innerText;
+          const unit = row.children[2].innerText;
+          const rate = parseFloat(row.querySelector(".rate-cell-without").dataset.currentRate);
+          rowsWithout += `
+            <tr>
+              <td style="text-align:center; font-weight:bold; padding:4.5px; border:1px solid #ccc; font-size:10px;">${c1++}</td>
+              <td style="padding:4.5px; border:1px solid #ccc; font-size:10px;">${desc}</td>
+              <td style="text-align:center; padding:4.5px; border:1px solid #ccc; font-size:10px;">${unit}</td>
+              <td style="text-align:right; font-weight:bold; padding:4.5px; border:1px solid #ccc; font-size:10px; color:#0d2c6c;">₹ ${rate.toFixed(2)}</td>
+            </tr>
+          `;
+        });
+
+        pagesHtml += `
+          <div class="pdf-page">
+            <div class="company-header">
+              <div class="header-top">
+                <div class="brand-info">
+                  <h1>KALYANI ELECTRICAL</h1>
+                  <p>Electrical • CCTV • Networking • Fire Alarm • Solar &amp; Security Solutions</p>
+                </div>
+                <div class="contact-box">
+                  Tapodham, Warje, Pune – 411058<br>
+                  Amar: +91 8309642700 | Munal: +91 8329171435 | Vishal: +91 8087479681
+                </div>
+              </div>
+              <div class="badge">STANDARD WORK RATE CARD (WITHOUT MATERIAL — LABOUR ONLY) • kalyanielectrical.in</div>
+            </div>
+
+            <div class="plan-tag-box">
+              <div class="plan-tag-title">${planWithout.title} ${discWithout > 0 ? `(${discWithout}% Discount Applied)` : `(Standard 0% Discount)`}</div>
+              <div class="plan-tag-desc">${planWithout.desc}</div>
+            </div>
+
+            ${clientTableHtml}
+
+            <table class="items">
+              <thead>
+                <tr>
+                  <th style="width: 7%;">S.No.</th>
+                  <th>Description of Work (Without Material)</th>
+                  <th style="width: 14%;">Unit</th>
+                  <th style="width: 18%;">Rate (₹)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsWithout}</tbody>
+            </table>
+
+            <div class="terms">
+              <b>Terms &amp; Conditions (Without Material):</b>
+              <ol>
+                <li>Rates are strictly for complete electrical, CCTV &amp; networking labour work only without material.</li>
+                <li>All electrical materials, fixtures, pipes, and wires to be provided by the client.</li>
+                <li>Work execution category: <b>${planWithout.title}</b> (${planWithout.desc}).</li>
+                <li>Work timeline will be calibrated against the confirmed <b>Expected Start Date</b>.</li>
+                <li>Additional points or items outside this list will be charged separately as per agreed unit rates.</li>
+                <li>Material payment shall be payable in advance; Labour payment made as per progress.</li>
+                <li>Authorized commercial discount is strictly capped at 35% maximum.</li>
+                <li>Rates are valid for 30 days from issuance.</li>
+              </ol>
+            </div>
+
+            <div class="footer">
+              <b>KALYANI ELECTRICAL</b> | Tapodham, Warje, Pune – 411058 | <b>kalyanielectrical.in</b><br>
+              <span style="font-size: 9px; color:#888;">© ${curYear} Kalyani Electrical. All Rights Reserved.</span>
+            </div>
+          </div>
         `;
-      });
+      }
+
+      // PAGE 2: WITH MATERIAL
+      if (activeRateMode === 'with' || activeRateMode === 'both') {
+        let rowsWith = "";
+        let c2 = 1;
+        document.querySelectorAll("#itemsWith tr").forEach(row => {
+          const desc = row.children[1].innerText;
+          const unit = row.children[2].innerText;
+          const cell = row.querySelector(".rate-cell-with");
+          const isNum = cell.dataset.isNumeric === "true";
+          const disp = isNum ? `₹ ${parseFloat(cell.dataset.currentRate).toFixed(2)}` : cell.dataset.currentRate;
+          rowsWith += `
+            <tr>
+              <td style="text-align:center; font-weight:bold; padding:5px; border:1px solid #ccc; font-size:10.5px;">${c2++}</td>
+              <td style="padding:5px; border:1px solid #ccc; font-size:10.5px;">${desc}</td>
+              <td style="text-align:center; padding:5px; border:1px solid #ccc; font-size:10.5px;">${unit}</td>
+              <td style="text-align:right; font-weight:bold; padding:5px; border:1px solid #ccc; font-size:10.5px; color:#0d2c6c;">${disp}</td>
+            </tr>
+          `;
+        });
+
+        const pageBreakClass = activeRateMode === 'both' ? 'pdf-page page-break' : 'pdf-page';
+
+        pagesHtml += `
+          <div class="${pageBreakClass}">
+            <div class="company-header">
+              <div class="header-top">
+                <div class="brand-info">
+                  <h1>KALYANI ELECTRICAL</h1>
+                  <p>Electrical • CCTV • Networking • Fire Alarm • Solar &amp; Security Solutions</p>
+                </div>
+                <div class="contact-box">
+                  Tapodham, Warje, Pune – 411058<br>
+                  Amar: +91 8309642700 | Munal: +91 8329171435 | Vishal: +91 8087479681
+                </div>
+              </div>
+              <div class="badge">STANDARD WORK RATE CARD (WITH MATERIAL — MATERIAL + LABOUR) • kalyanielectrical.in</div>
+            </div>
+
+            <div class="plan-tag-box">
+              <div class="plan-tag-title">🥇 Gold Plan – Turnkey With-Material Execution ${discWith > 0 ? `(${discWith}% Discount Applied)` : `(Standard 0% Discount)`}</div>
+              <div class="plan-tag-desc">Inclusive of ISI-standard electrical, networking &amp; HD CCTV materials with complete installation and testing.</div>
+            </div>
+
+            ${clientTableHtml}
+
+            <table class="items">
+              <thead>
+                <tr>
+                  <th style="width: 7%;">S.No.</th>
+                  <th>Description of Material &amp; Work (With Material)</th>
+                  <th style="width: 14%;">Unit</th>
+                  <th style="width: 18%;">Rate (₹)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsWith}</tbody>
+            </table>
+
+            <div class="terms">
+              <b>Terms &amp; Conditions (With Material):</b>
+              <ol>
+                <li>Rates are inclusive of standard ISI-certified electrical, CCTV &amp; networking materials along with complete installation &amp; testing.</li>
+                <li>LAN CAT6 networking point rate covers cable laying up to <b>20 meters per point</b>; extra cable length will be charged as per actuals.</li>
+                <li>Server Rack Fixing rate depends on rack size (6U / 9U / 12U / 15U / 24U / 42U) and will be quoted as per requirement.</li>
+                <li>Additional points, hard disk drives (HDD), or items outside this list will be charged separately as per agreed unit rates.</li>
+                <li>Work timeline will be calibrated against the confirmed <b>Expected Start Date</b>.</li>
+                <li><b>70% Material advance</b> payable upon work order confirmation; balance 30% Labour payment made as per progress.</li>
+                <li>Authorized commercial discount for With-Material work is strictly capped at <b>10% maximum</b>.</li>
+                <li>Rates are valid for 30 days from issuance.</li>
+              </ol>
+            </div>
+
+            <div class="footer">
+              <b>KALYANI ELECTRICAL</b> | Tapodham, Warje, Pune – 411058 | <b>kalyanielectrical.in</b><br>
+              <span style="font-size: 9px; color:#888;">© ${curYear} Kalyani Electrical. All Rights Reserved.</span>
+            </div>
+          </div>
+        `;
+      }
 
       const printWindow = window.open("", "_blank", "width=1000,height=800");
       if (!printWindow) {
@@ -726,106 +1203,41 @@
         <head>
           <title>Kalyani Electrical Rate Card</title>
           <style>
-            @page { size: A4 portrait; margin: 10mm; }
+            @page { size: A4 portrait; margin: 9mm; }
             * { box-sizing: border-box; }
             body { font-family: Arial, sans-serif; color: #111; margin: 0; padding: 0; background: #fff; }
+            .page-break { page-break-before: always; }
             .company-header {
               background: #0d2c6c !important;
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
               color: #fff;
-              padding: 12px 14px;
+              padding: 10px 14px;
               border-radius: 6px;
-              margin-bottom: 8px;
+              margin-bottom: 6px;
               border-bottom: 3px solid #f59e0b;
             }
             .header-top { display: flex; justify-content: space-between; align-items: center; }
-            .brand-info h1 { margin: 0; color: #fff; font-size: 18px; }
-            .brand-info p { margin: 2px 0 0; font-size: 10px; color: #cbd5e1; }
-            .contact-box { font-size: 9.5px; text-align: right; line-height: 1.4; }
-            .badge { display: inline-block; margin-top: 6px; padding: 2px 8px; background: #f59e0b; color: #0d2c6c; font-size: 10px; font-weight: bold; border-radius: 3px; }
-            .plan-tag-box { margin: 6px 0; padding: 7px 10px; border-radius: 4px; border: 1.5px solid #0d2c6c; background: #f8fafc; }
-            .plan-tag-title { font-size: 11px; font-weight: bold; color: #0d2c6c; }
-            .plan-tag-desc { font-size: 9.5px; color: #555; margin-top: 2px; }
-            .info { width: 100%; border-collapse: collapse; margin: 8px 0; }
-            .info td { border: 1px solid #ccc; padding: 5px 8px; font-size: 11px; }
+            .brand-info h1 { margin: 0; color: #fff; font-size: 17px; }
+            .brand-info p { margin: 2px 0 0; font-size: 9.5px; color: #cbd5e1; }
+            .contact-box { font-size: 9.5px; text-align: right; line-height: 1.35; }
+            .badge { display: inline-block; margin-top: 5px; padding: 2px 8px; background: #f59e0b; color: #0d2c6c; font-size: 9.5px; font-weight: bold; border-radius: 3px; }
+            .plan-tag-box { margin: 5px 0; padding: 6px 10px; border-radius: 4px; border: 1.5px solid #0d2c6c; background: #f8fafc; }
+            .plan-tag-title { font-size: 10.5px; font-weight: bold; color: #0d2c6c; }
+            .plan-tag-desc { font-size: 9px; color: #555; margin-top: 1px; }
+            .info { width: 100%; border-collapse: collapse; margin: 6px 0; }
+            .info td { border: 1px solid #ccc; padding: 4px 7px; font-size: 10.5px; }
             .info td:nth-child(odd) { font-weight: bold; width: 22%; background: #f8fafc; }
-            table.items { width: 100%; border-collapse: collapse; margin-top: 6px; }
-            th { background-color: #0d2c6c !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 6px; font-size: 10.5px; text-transform: uppercase; border: 1px solid #0d2c6c; }
+            table.items { width: 100%; border-collapse: collapse; margin-top: 4px; }
+            th { background-color: #0d2c6c !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 5px; font-size: 10px; text-transform: uppercase; border: 1px solid #0d2c6c; }
             tr { page-break-inside: avoid; }
-            .terms { margin-top: 10px; border-top: 1px solid #ccc; padding-top: 6px; font-size: 9.5px; line-height: 1.4; page-break-inside: avoid; }
+            .terms { margin-top: 8px; border-top: 1px solid #ccc; padding-top: 5px; font-size: 9px; line-height: 1.35; page-break-inside: avoid; }
             .terms ol { margin: 2px 0; padding-left: 16px; }
-            .footer { text-align: center; margin-top: 10px; padding-top: 6px; border-top: 1px solid #ddd; font-size: 9.5px; color: #555; page-break-inside: avoid; }
+            .footer { text-align: center; margin-top: 8px; padding-top: 5px; border-top: 1px solid #ddd; font-size: 9px; color: #555; page-break-inside: avoid; }
           </style>
         </head>
         <body>
-          <div class="company-header">
-            <div class="header-top">
-              <div class="brand-info">
-                <h1>KALYANI ELECTRICAL</h1>
-                <p>Electrical • CCTV • Networking • Fire Alarm • Solar &amp; Security Solutions</p>
-              </div>
-              <div class="contact-box">
-                Tapodham, Warje, Pune – 411058<br>
-                Amar: +91 8309642700 | Munal: +91 8329171435 | Vishal: +91 8087479681
-              </div>
-            </div>
-            <div class="badge">STANDARD WORK RATE CARD • kalyanielectrical.in</div>
-          </div>
-
-          <div class="plan-tag-box">
-            <div class="plan-tag-title">${plan.title} ${discountPercent > 0 ? `(${discountPercent}% Discount Applied)` : `(Standard 0% Discount)`}</div>
-            <div class="plan-tag-desc">${plan.desc}</div>
-          </div>
-
-          <table class="info">
-            <tr>
-              <td>Client Name</td><td>${clientName}</td>
-              <td>Expected Start Date</td><td><b>${startDate}</b></td>
-            </tr>
-            <tr>
-              <td>Mobile</td><td>${mobile}</td>
-              <td>Project / Site</td><td>${site}</td>
-            </tr>
-            <tr>
-              <td>Location / Landmark</td><td colspan="3">${location}</td>
-            </tr>
-            <tr>
-              <td>Site Address</td><td colspan="3">${address}</td>
-            </tr>
-          </table>
-
-          <table class="items">
-            <thead>
-              <tr>
-                <th style="width: 7%;">S.No.</th>
-                <th>Description of Material / Service</th>
-                <th style="width: 14%;">Unit</th>
-                <th style="width: 18%;">Rate (₹)</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-
-          <div class="terms">
-            <b>Terms &amp; Conditions:</b>
-            <ol>
-              <li>Rates are strictly for complete electrical, CCTV &amp; networking labour work only without material.</li>
-              <li>All electrical materials, fixtures, pipes, and wires to be provided by the client.</li>
-              <li>Work execution category: <b>${plan.title}</b> (${plan.desc}).</li>
-              <li>Work timeline will be calibrated against the confirmed <b>Expected Start Date</b>.</li>
-              <li>Additional points or items outside this list will be charged separately as per agreed unit rates.</li>
-              <li>Material payment shall be payable in advance; Labour payment made as per progress.</li>
-              <li>Authorized commercial discount is strictly capped at 35% maximum.</li>
-              <li>Rates are valid for 30 days from issuance.</li>
-            </ol>
-          </div>
-
-          <div class="footer">
-            <b>KALYANI ELECTRICAL</b> | Tapodham, Warje, Pune – 411058 | <b>kalyanielectrical.in</b><br>
-            <span style="font-size: 9px; color:#888;">© ${curYear} Kalyani Electrical. All Rights Reserved.</span>
-          </div>
-
+          ${pagesHtml}
           <script>
             window.onload = function() {
               setTimeout(function() { window.print(); }, 250);
@@ -839,13 +1251,15 @@
 
     function resetForm() {
       document.getElementById("enquiryForm").reset();
-      document.getElementById("discount").value = "0";
+      document.getElementById("discountWithout").value = "0";
+      document.getElementById("discountWith").value = "0";
       document.getElementById("unlocked-rate-section").classList.add("hidden");
       const badge = document.getElementById("status-badge");
       badge.className = "px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5";
       badge.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i> <span>Enquiry Required to View Rates</span>`;
       if (window.lucide) lucide.createIcons();
-      validateAndApplyDiscount();
+      validateWithoutDiscount();
+      validateWithDiscount();
     }
 
     const I18N = {
@@ -856,13 +1270,14 @@
         rc_heading: 'Kalyani Electrical — Authorized Rate Sheet',
         rc_sub: 'Electrical • CCTV • LAN Networking • Fire Alarm • Biometric • Solar & Industrial Solutions',
         step1_title: 'Enter Client & Site Details to Unlock Rate Card PDF',
-        step1_desc: 'Fill your basic project details below—the complete 22-item rate table and PDF download button will appear immediately.',
+        step1_desc: 'Fill your project details below and choose Without Material, With Material, or Both Rate Cards to download immediately.',
         badge_locked: 'Enquiry Required to View Rates',
         lbl_client_name: 'Client Name *', lbl_mobile: 'Mobile Number *', lbl_site: 'Site / Project Name *',
         lbl_start_date: 'Target Project Start Date', lbl_location: 'Site Location / Landmark *', lbl_address: 'Full Site Address',
-        btn_unlock: 'Submit Enquiry & Download Rate Card PDF',
-        unlocked_title: 'Rate Card Unlocked! Ready to Download PDF',
-        unlocked_sub: 'Adjust authorized discount tier below (up to 35%) and click Download / Save PDF.',
+        choose_option_lbl: 'Select Rate Card Option to Submit & Download:',
+        btn_opt_without: 'Submit & Download Without Material',
+        btn_opt_with: 'Submit & Download With Material',
+        btn_opt_both: 'Submit & Download Both Rate Cards',
         btn_download_pdf: 'Download / Save PDF', btn_send_wa: 'Send on WhatsApp'
       },
       hi: {
@@ -872,13 +1287,14 @@
         rc_heading: 'कल्याणी इलेक्ट्रिकल — अधिकृत रेट कार्ड',
         rc_sub: 'इलेक्ट्रिकल • CCTV • LAN नेटवर्किंग • फायर अलार्म • बायोमेट्रिक • सोलर और इंडस्ट्रियल सेवाएं',
         step1_title: 'रेट कार्ड PDF डाउनलोड करने के लिए विवरण भरें',
-        step1_desc: 'नीचे प्रोजेक्ट की जानकारी भरें—तुरंत पूरा रेट कार्ड और PDF डाउनलोड बटन खुल जाएगा।',
+        step1_desc: 'नीचे प्रोजेक्ट की जानकारी भरें और विदाउट मटेरियल, विद मटेरियल या दोनों रेट कार्ड का विकल्प चुनें।',
         badge_locked: 'रेट देखने के लिए इन्क्वायरी आवश्यक',
         lbl_client_name: 'क्लाइंट का नाम *', lbl_mobile: 'मोबाइल नंबर *', lbl_site: 'साइट / प्रोजेक्ट का नाम *',
         lbl_start_date: 'प्रोजेक्ट शुरू होने की संभावित तिथि', lbl_location: 'साइट लोकेशन / क्षेत्र *', lbl_address: 'पूरा साइट पता',
-        btn_unlock: 'इन्क्वायरी सबमिट करें और रेट कार्ड PDF खोलें',
-        unlocked_title: 'रेट कार्ड अनलॉक हो गया है! PDF डाउनलोड करें',
-        unlocked_sub: 'नीचे डिस्काउंट स्लैब (अधिकतम 35%) चुनें और PDF सेव करें।',
+        choose_option_lbl: 'सबमिट और डाउनलोड करने के लिए रेट कार्ड विकल्प चुनें:',
+        btn_opt_without: 'सबमिट & डाउनलोड विदाउट मटेरियल',
+        btn_opt_with: 'सबमिट & डाउनलोड विद मटेरियल',
+        btn_opt_both: 'सबमिट & डाउनलोड दोनों (Both)',
         btn_download_pdf: 'PDF डाउनलोड / सेव करें', btn_send_wa: 'व्हाट्सएप पर भेजें'
       },
       mr: {
@@ -888,13 +1304,14 @@
         rc_heading: 'कल्याणी इलेक्ट्रिकल — अधिकृत रेट कार्ड',
         rc_sub: 'इलेक्ट्रिकल • CCTV • LAN नेटवर्किंग • फायर अलार्म • बायोमेट्रिक • सोलर आणि इंडस्ट्रियल सेवा',
         step1_title: 'रेट कार्ड PDF डाउनलोड करण्यासाठी माहिती भरा',
-        step1_desc: 'खाली प्रोजेक्टचा तपशील भरा—संपूर्ण रेट कार्ड आणि PDF डाउनलोड बटण लगेच उघडेल.',
+        step1_desc: 'खाली प्रोजेक्टचा तपशील भरा आणि विदाऊट मटेरियल, विथ मटेरियल किंवा दोन्ही रेट कार्ड निवडा.',
         badge_locked: 'रेट पाहण्यासाठी चौकशी आवश्यक',
         lbl_client_name: 'ग्राहकाचे नाव *', lbl_mobile: 'मोबाईल नंबर *', lbl_site: 'साइट / प्रोजेक्टचे नाव *',
         lbl_start_date: 'प्रोजेक्ट सुरू करण्याची अपेक्षित तारीख', lbl_location: 'साइट ठिकाण / परिसर *', lbl_address: 'संपूर्ण साइट पत्ता',
-        btn_unlock: 'चौकशी सबमिट करा आणि रेट कार्ड PDF उघडा',
-        unlocked_title: 'रेट कार्ड अनलॉक झाले आहे! PDF डाउनलोड करा',
-        unlocked_sub: 'खालील सवलत श्रेणी (कमाल ३५%) निवडा आणि PDF सेव्ह करा.',
+        choose_option_lbl: 'सबमिट आणि डाउनलोड करण्यासाठी रेट कार्ड पर्याय निवडा:',
+        btn_opt_without: 'सबमिट & डाउनलोड विदाऊट मटेरियल',
+        btn_opt_with: 'सबमिट & डाउनलोड विथ मटेरियल',
+        btn_opt_both: 'सबमिट & डाउनलोड दोन्ही (Both)',
         btn_download_pdf: 'PDF डाउनलोड / सेव्ह करा', btn_send_wa: 'व्हॉट्सॲपवर पाठवा'
       }
     };
@@ -923,7 +1340,9 @@
     }
 
     function quickWA(num, name, topic) {
-      const msg = `Hello ${name} (Kalyani Electrical - kalyanielectrical.in),\n\nI am viewing your Standard Rate Card and would like to discuss *${topic}*.`;
+      const msg = `Hello ${name} (Kalyani Electrical - kalyanielectrical.in),
+
+I am viewing your Standard Rate Card and would like to discuss *${topic}*.`;
       window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -945,7 +1364,9 @@
       applyFallbackFavicon();
       if (localStorage.getItem('ke_theme') === 'dark') document.documentElement.classList.add('dark');
       setLanguage(localStorage.getItem('ke_lang') || 'en');
-      validateAndApplyDiscount();
+      validateWithoutDiscount();
+      validateWithDiscount();
+      renderTermsBox();
 
       const menuBtn = document.getElementById('mobile-menu-toggle');
       const drawer = document.getElementById('mobile-menu-drawer');
