@@ -251,6 +251,14 @@
                 </select>
               </div>
             </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">Service Type (For Auto Terms)</label>
+              <select id="bill_service_type" onchange="applyAutoTermsAndConditions()" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold">
+                <option value="ELECTRICAL">Electrical Work</option>
+                <option value="CCTV">CCTV &amp; Surveillance</option>
+                <option value="BIOMETRIC">Biometric / Access Control</option>
+              </select>
+            </div>
           </div>
 
           <div class="p-5 rounded-2xl bg-blue-50/60 dark:bg-slate-800/60 border border-blue-200 dark:border-slate-700 space-y-4">
@@ -356,8 +364,8 @@
               <div><label class="block text-xs text-slate-500 mb-1">Extra / Transport (₹)</label><input type="number" id="bill_extra_charge" value="0" min="0" oninput="recalcBilling()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold" /></div>
             </div>
             <div>
-              <label class="block text-xs text-slate-500 mb-1">Terms &amp; Conditions / Notes</label>
-              <textarea id="bill_terms" rows="2" oninput="updateBillingPreview()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">1. Quotation valid for 15 days. 2. Wire/cable billed as per actual site measurement. 3. 1 year manufacturer warranty on DVR/NVR/Cameras.</textarea>
+              <label class="block text-xs text-slate-500 mb-1">Terms &amp; Conditions / Notes (Auto-filled by Bill &amp; Service Type)</label>
+              <textarea id="bill_terms" rows="5" oninput="updateBillingPreview()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
             </div>
           </div>
 
@@ -395,13 +403,13 @@
 
       </div>
 
-      <!-- BOTTOM LOG REPORT WITH INSTANT CACHE LOAD, MULTI-FIELD SEARCH & DUPLICATE BADGES -->
+      <!-- BOTTOM LOG REPORT WITH BALANCED COLUMNS, SHORT DUP TAG & MULTI-FIELD SEARCH -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
         <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-display font-extrabold text-lg sm:text-xl text-ke-navy dark:text-white">📒 Billing &amp; Quotation Log Report</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Save, PDF ya Print se bani har entry yahan dikhegi — Duplicate Bill No. bhi alag badge ke saath save rahega.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Save, PDF ya Print se bani har entry yahan dikhegi — Duplicate Bill No. chhote badge (Dup #2) ke saath save rahega.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="log-match-count" class="px-3 py-1 rounded-full bg-ke-navy/10 dark:bg-white/10 text-ke-navy dark:text-amber-300 text-xs font-extrabold">0 Records</span>
@@ -413,7 +421,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div class="lg:col-span-2 relative">
               <input type="text" id="search-bill-log-input" oninput="renderBillingLedgerLogs()"
-                placeholder="🔍 Search client name, mobile, doc no., date, duplicate, scope, amount..."
+                placeholder="🔍 Search client name, mobile, doc no., date, dup, scope, amount..."
                 class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold !min-h-0 !py-2.5 !px-3.5 !text-sm" />
             </div>
             <div>
@@ -436,18 +444,18 @@
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="w-full min-w-[980px] table-fixed text-left border-collapse text-sm">
             <thead>
               <tr class="bg-[#3c5f90] text-white uppercase tracking-wider text-xs">
-                <th class="py-3 px-3 text-center">Sr.</th>
-                <th class="py-3 px-3">Date &amp; Saved Time</th>
-                <th class="py-3 px-3 text-center">Type</th>
-                <th class="py-3 px-3">Doc No. &amp; Entry Status</th>
-                <th class="py-3 px-4">Client Name &amp; Mobile</th>
-                <th class="py-3 px-3">Scope / Address</th>
-                <th class="py-3 px-3 text-center">By / Via</th>
-                <th class="py-3 px-3 text-right">Total (₹)</th>
-                <th class="py-3 px-3 text-center">Action</th>
+                <th class="py-3 px-2 text-center w-[4%]">Sr.</th>
+                <th class="py-3 px-2 w-[11%]">Date &amp; Time</th>
+                <th class="py-3 px-2 text-center w-[9%]">Type</th>
+                <th class="py-3 px-2 w-[11%]">Doc No.</th>
+                <th class="py-3 px-2 w-[14%]">Client &amp; Mobile</th>
+                <th class="py-3 px-3 w-[26%]">Scope / Address</th>
+                <th class="py-3 px-2 text-center w-[8%]">By / Via</th>
+                <th class="py-3 px-2 text-right w-[9%]">Total (₹)</th>
+                <th class="py-3 px-2 text-center w-[8%]">Action</th>
               </tr>
             </thead>
             <tbody id="billing-ledger-log-body" class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -486,6 +494,18 @@
 
     function formatMoney(num) {
       return Number(num || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Shortens verbose duplicate labels like "Duplicate Entry (#2 — Same Bill No.)" -> "Dup #2"
+    function formatShortDupTag(rawTag, isDupFallback) {
+      const s = String(rawTag || '').trim();
+      if (!s || s.toLowerCase() === 'original') {
+        return isDupFallback ? 'Dup' : '';
+      }
+      const match = s.match(/#(\d+)/);
+      if (match) return `Dup #${match[1]}`;
+      if (s.toLowerCase().includes('dup')) return 'Dup';
+      return s;
     }
 
     // =====================================================================
@@ -625,7 +645,6 @@
 
       const defaultGst = currentBillDocType === 'INVOICE' ? 18 : 0;
 
-      // 1. If item already exists in table, increment Qty by 1
       const existingIndex = billItems.findIndex(
         r => String(r.name || '').trim().toLowerCase() === item.name.trim().toLowerCase()
       );
@@ -635,7 +654,6 @@
         return;
       }
 
-      // 2. If only 1 blank starter row exists, replace it cleanly
       if (billItems.length === 1 && !billItems[0].name.trim() && Number(billItems[0].rate) === 0) {
         billItems[0] = {
           name: item.name,
@@ -786,6 +804,73 @@
       PROFORMA:  { title: 'PROFORMA INVOICE', prefix: 'PI', label: 'Proforma' }
     };
 
+    // =====================================================================
+    // AUTO TERMS & CONDITIONS BY DOCUMENT TYPE & SERVICE CATEGORY
+    // =====================================================================
+    const DOC_TERMS_MAP = {
+      LABOUR: [
+        '1. This bill covers workmanship / labour charges only; all electrical/CCTV materials are supplied by the client.',
+        '2. Extra work, chipping, or points outside the agreed scope will be billed separately.',
+        '3. Payment is due immediately upon completion of the work.'
+      ],
+      INVOICE: [
+        '1. All taxes (CGST/SGST or IGST) are charged as per applicable GST rules.',
+        '2. Goods once sold/installed will not be taken back or exchanged.',
+        '3. Subject to Pune jurisdiction only. Delayed payments may attract interest.'
+      ],
+      NONGST: [
+        '1. This is a Cash Memo / Non-GST Bill issued for the agreed work and items.',
+        '2. No GST is charged in this document.',
+        '3. Please verify all quantities and completed work before final payment.'
+      ],
+      QUOTATION: [
+        '1. This quotation is valid for 15 days from the date of issue.',
+        '2. 50% advance payment is required to start the work; balance 50% on completion.',
+        '3. Wire/cable/conduit quantities are estimated and will be billed as per actual site measurement.'
+      ],
+      ESTIMATE: [
+        '1. This is a tentative cost estimate; final billing will be based on actual material used and site conditions.',
+        '2. Prices of cables and hardware are subject to market fluctuations.',
+        '3. Civil work, wall painting, or scaffolding (if needed) is in the client’s scope.'
+      ],
+      PROFORMA: [
+        '1. This Proforma Invoice is issued for advance payment / approval purposes only.',
+        '2. Final Tax Invoice will be generated upon receipt of payment and delivery/completion of work.',
+        '3. Work execution will begin after confirmation of the advance amount.'
+      ]
+    };
+
+    const SERVICE_TERMS_MAP = {
+      ELECTRICAL: [
+        '4. Electrical Service: 6 months workmanship warranty on wiring and fitting work. No warranty for voltage fluctuations or short circuits caused by external supply.',
+        '5. All switches, MCBs, DBs, and wires used are standard ISI-marked brands as agreed.'
+      ],
+      CCTV: [
+        '4. CCTV Service: 1 year manufacturer warranty on DVR/NVR, Cameras, and Surveillance HDD (physical/lightning/surge damage not covered).',
+        '5. Mobile view setup requires stable internet/Wi-Fi at the client site. Extra cable beyond quote will be charged per meter.'
+      ],
+      BIOMETRIC: [
+        '4. Biometric / Access Control: 1 year warranty on the biometric device; EM lock/power supply warranty as per manufacturer policy.',
+        '5. Software installation and initial user training (one-time) are included. Ongoing PC/OS formatting support is chargeable.'
+      ]
+    };
+
+    function applyAutoTermsAndConditions() {
+      const docType = currentBillDocType || 'QUOTATION';
+      const serviceEl = $('bill_service_type');
+      const serviceType = serviceEl ? serviceEl.value : 'ELECTRICAL';
+
+      const docLines = DOC_TERMS_MAP[docType] || DOC_TERMS_MAP.QUOTATION;
+      const serviceLines = SERVICE_TERMS_MAP[serviceType] || SERVICE_TERMS_MAP.ELECTRICAL;
+
+      const combined = [...docLines, ...serviceLines].join('\n');
+      const termsBox = $('bill_terms');
+      if (termsBox) {
+        termsBox.value = combined;
+      }
+      updateBillingPreview();
+    }
+
     function setBillingDocType(type, updateNo = true) {
       currentBillDocType = type;
       const meta = BILL_DOC_META[type] || BILL_DOC_META.QUOTATION;
@@ -808,6 +893,7 @@
         $('bill_inv_no').value = `${meta.prefix}-${nextNum}`;
       }
       renderBillingTable();
+      applyAutoTermsAndConditions();
     }
 
     function renderBillingTable() {
@@ -938,85 +1024,94 @@
       const bal = Math.max(0, grand - adv);
 
       return `
-        <div class="doc-sheet-box" style="font-family:Arial,sans-serif; color:#0f172a; padding:22px; border:2px solid #0F2354; border-radius:8px; background:#ffffff; box-sizing:border-box;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #D91E2A; padding-bottom:12px; margin-bottom:14px; gap:12px;">
-            <div style="display:flex; align-items:flex-start; gap:12px;">
-              ${getBrandLogoSVG()}
-              <div>
-                <h2 style="margin:0; font-size:19px; color:#0F2354; font-weight:900;">${escapeHtml(fromName)}</h2>
-                <p style="margin:3px 0 0; font-size:11px; color:#475569;">${escapeHtml(fromAddr)}</p>
-                <p style="margin:2px 0 0; font-size:10.5px; color:#475569;">${escapeHtml(fromMob)}</p>
-                <p style="margin:2px 0 0; font-size:10.5px; color:#475569;">${escapeHtml(fromEmail)} ${fromGst ? `| Reg/GST: <b>${escapeHtml(fromGst)}</b>` : ''}</p>
+        <div class="doc-sheet-box" style="font-family:Arial,sans-serif; color:#0f172a; padding:22px; border:2px solid #0F2354; border-radius:8px; background:#ffffff; box-sizing:border-box; min-height:940px; display:flex; flex-direction:column; justify-content:space-between;">
+          
+          <!-- TOP & TABLE SECTION -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #D91E2A; padding-bottom:12px; margin-bottom:14px; gap:12px;">
+              <div style="display:flex; align-items:flex-start; gap:12px;">
+                ${getBrandLogoSVG()}
+                <div>
+                  <h2 style="margin:0; font-size:19px; color:#0F2354; font-weight:900;">${escapeHtml(fromName)}</h2>
+                  <p style="margin:3px 0 0; font-size:11px; color:#475569;">${escapeHtml(fromAddr)}</p>
+                  <p style="margin:2px 0 0; font-size:10.5px; color:#475569;">${escapeHtml(fromMob)}</p>
+                  <p style="margin:2px 0 0; font-size:10.5px; color:#475569;">${escapeHtml(fromEmail)} ${fromGst ? `| Reg/GST: <b>${escapeHtml(fromGst)}</b>` : ''}</p>
+                </div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <span style="background:#0F2354; color:#fff; padding:5px 12px; border-radius:4px; font-size:12px; font-weight:800; display:inline-block;">${meta.title}</span>
+                <p style="margin:7px 0 0; font-size:11.5px;"><b>${meta.label} No:</b> ${escapeHtml($('bill_inv_no').value)}</p>
+                <p style="margin:2px 0 0; font-size:11.5px;"><b>Date:</b> ${escapeHtml($('bill_inv_date').value)}</p>
               </div>
             </div>
-            <div style="text-align:right; flex-shrink:0;">
-              <span style="background:#0F2354; color:#fff; padding:5px 12px; border-radius:4px; font-size:12px; font-weight:800; display:inline-block;">${meta.title}</span>
-              <p style="margin:7px 0 0; font-size:11.5px;"><b>${meta.label} No:</b> ${escapeHtml($('bill_inv_no').value)}</p>
-              <p style="margin:2px 0 0; font-size:11.5px;"><b>Date:</b> ${escapeHtml($('bill_inv_date').value)}</p>
-            </div>
-          </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; font-size:11.5px;">
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:6px;">
-              <b style="color:#0F2354; display:block; margin-bottom:4px;">PREPARED FOR (CLIENT):</b>
-              <b>${escapeHtml($('bill_to_name').value || 'Valued Client')}</b><br>
-              ${escapeHtml($('bill_to_addr').value)}<br>
-              ${$('bill_to_mob').value ? `Mob: ${escapeHtml($('bill_to_mob').value)}` : ''}
-              ${isGstBill && $('bill_to_gst').value ? `<br>GSTIN: <b>${escapeHtml($('bill_to_gst').value)}</b>` : ''}
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; font-size:11.5px;">
+              <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:6px;">
+                <b style="color:#0F2354; display:block; margin-bottom:4px;">PREPARED FOR (CLIENT):</b>
+                <b>${escapeHtml($('bill_to_name').value || 'Valued Client')}</b><br>
+                ${escapeHtml($('bill_to_addr').value)}<br>
+                ${$('bill_to_mob').value ? `Mob: ${escapeHtml($('bill_to_mob').value)}` : ''}
+                ${isGstBill && $('bill_to_gst').value ? `<br>GSTIN: <b>${escapeHtml($('bill_to_gst').value)}</b>` : ''}
+              </div>
+              <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:6px;">
+                <b style="color:#0F2354; display:block; margin-bottom:4px;">PROJECT &amp; PAYMENT TERMS:</b>
+                <b>Work Scope:</b> ${escapeHtml($('bill_inv_disp').value || '-')}<br>
+                <b>Payment Mode:</b> ${escapeHtml($('bill_inv_mode').value)}<br>
+                <b>Prepared By:</b> ${escapeHtml(currentPartner)}
+              </div>
             </div>
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:6px;">
-              <b style="color:#0F2354; display:block; margin-bottom:4px;">PROJECT &amp; PAYMENT TERMS:</b>
-              <b>Work Scope:</b> ${escapeHtml($('bill_inv_disp').value || '-')}<br>
-              <b>Payment Mode:</b> ${escapeHtml($('bill_inv_mode').value)}<br>
-              <b>Prepared By:</b> ${escapeHtml(currentPartner)}
-            </div>
-          </div>
 
-          <table style="width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:14px;">
-            <thead>
-              <tr style="background:#0F2354; color:#fff;">
-                <th style="padding:7px; border:1px solid #0F2354;">Sr.</th>
-                <th style="padding:7px; border:1px solid #0F2354; text-align:left;">Description of Work / Material</th>
-                <th style="padding:7px; border:1px solid #0F2354;">Unit</th>
-                ${isGstBill ? `<th style="padding:7px; border:1px solid #0F2354;">HSN/SAC</th>` : ''}
-                ${isGstBill ? `<th style="padding:7px; border:1px solid #0F2354;">GST</th>` : ''}
-                <th style="padding:7px; border:1px solid #0F2354;">Qty</th>
-                <th style="padding:7px; border:1px solid #0F2354; text-align:right;">Rate</th>
-                <th style="padding:7px; border:1px solid #0F2354; text-align:right;">Amount</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; break-inside:avoid; page-break-inside:avoid;">
-            <div style="font-size:11px; color:#334155; max-width:55%;">
-              ${fromUpi ? `<div style="background:#fefce8; border:1px solid #fde047; padding:5px 8px; border-radius:5px; margin-bottom:6px;"><b>Pay via UPI:</b> ${escapeHtml(fromUpi)}</div>` : ''}
-              <b>Terms &amp; Conditions:</b><br>${escapeHtml($('bill_terms').value)}
-            </div>
-            <table style="font-size:12px; border-collapse:collapse; min-width:240px;">
-              <tr><td style="padding:4px 8px;">Subtotal:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(sub)}</td></tr>
-              ${isGstBill && isIntra ? `
-                <tr><td style="padding:4px 8px;">CGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax / 2)}</td></tr>
-                <tr><td style="padding:4px 8px;">SGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax / 2)}</td></tr>
-              ` : ''}
-              ${isGstBill && !isIntra ? `
-                <tr><td style="padding:4px 8px;">IGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax)}</td></tr>
-              ` : ''}
-              ${extra > 0 ? `<tr><td style="padding:4px 8px;">Extra Charges:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(extra)}</td></tr>` : ''}
-              <tr style="background:#eef2ff; border-top:2px solid #0F2354; font-weight:900; font-size:14px; color:#0F2354;">
-                <td style="padding:6px 8px;">Grand Total:</td><td style="padding:6px 8px; text-align:right;">₹${formatMoney(grand)}</td>
-              </tr>
-              ${adv > 0 ? `
-                <tr style="color:#047857;"><td style="padding:4px 8px;">Advance Paid:</td><td style="padding:4px 8px; text-align:right;">-₹${formatMoney(adv)}</td></tr>
-                <tr style="color:#D91E2A; font-weight:800;"><td style="padding:4px 8px;">Balance Due:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(bal)}</td></tr>
-              ` : ''}
+            <table style="width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:14px;">
+              <thead>
+                <tr style="background:#0F2354; color:#fff;">
+                  <th style="padding:7px; border:1px solid #0F2354;">Sr.</th>
+                  <th style="padding:7px; border:1px solid #0F2354; text-align:left;">Description of Work / Material</th>
+                  <th style="padding:7px; border:1px solid #0F2354;">Unit</th>
+                  ${isGstBill ? `<th style="padding:7px; border:1px solid #0F2354;">HSN/SAC</th>` : ''}
+                  ${isGstBill ? `<th style="padding:7px; border:1px solid #0F2354;">GST</th>` : ''}
+                  <th style="padding:7px; border:1px solid #0F2354;">Qty</th>
+                  <th style="padding:7px; border:1px solid #0F2354; text-align:right;">Rate</th>
+                  <th style="padding:7px; border:1px solid #0F2354; text-align:right;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
             </table>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px; font-size:11px; break-inside:avoid; page-break-inside:avoid;">
-            <div style="color:#64748b;">Client Signature &amp; Stamp</div>
-            <div style="text-align:center; border-top:1.5px dashed #475569; padding-top:4px; min-width:180px; font-weight:800; color:#0F2354;">For ${escapeHtml(fromName)}</div>
+          <!-- BOTTOM ANCHORED SECTION: TOTALS, AUTO TERMS & SIGNATURE -->
+          <div style="margin-top:20px; border-top:1px solid #cbd5e1; padding-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; break-inside:avoid; page-break-inside:avoid;">
+              <div style="font-size:10.5px; color:#334155; max-width:58%; line-height:1.5; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px;">
+                ${fromUpi ? `<div style="background:#fefce8; border:1px solid #fde047; padding:5px 8px; border-radius:5px; margin-bottom:7px; color:#0f172a;"><b>Pay via UPI:</b> ${escapeHtml(fromUpi)}</div>` : ''}
+                <b style="color:#0F2354; display:block; margin-bottom:4px; font-size:11px; text-transform:uppercase;">Terms &amp; Conditions:</b>
+                <div style="white-space:pre-line;">${escapeHtml($('bill_terms').value)}</div>
+              </div>
+              <table style="font-size:12px; border-collapse:collapse; min-width:230px;">
+                <tr><td style="padding:4px 8px;">Subtotal:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(sub)}</td></tr>
+                ${isGstBill && isIntra ? `
+                  <tr><td style="padding:4px 8px;">CGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax / 2)}</td></tr>
+                  <tr><td style="padding:4px 8px;">SGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax / 2)}</td></tr>
+                ` : ''}
+                ${isGstBill && !isIntra ? `
+                  <tr><td style="padding:4px 8px;">IGST:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(totalTax)}</td></tr>
+                ` : ''}
+                ${extra > 0 ? `<tr><td style="padding:4px 8px;">Extra Charges:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(extra)}</td></tr>` : ''}
+                <tr style="background:#eef2ff; border-top:2px solid #0F2354; font-weight:900; font-size:14px; color:#0F2354;">
+                  <td style="padding:6px 8px;">Grand Total:</td><td style="padding:6px 8px; text-align:right;">₹${formatMoney(grand)}</td>
+                </tr>
+                ${adv > 0 ? `
+                  <tr style="color:#047857;"><td style="padding:4px 8px;">Advance Paid:</td><td style="padding:4px 8px; text-align:right;">-₹${formatMoney(adv)}</td></tr>
+                  <tr style="color:#D91E2A; font-weight:800;"><td style="padding:4px 8px;">Balance Due:</td><td style="padding:4px 8px; text-align:right;">₹${formatMoney(bal)}</td></tr>
+                ` : ''}
+              </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:40px; font-size:11px; break-inside:avoid; page-break-inside:avoid;">
+              <div style="color:#64748b;">Client Signature &amp; Stamp</div>
+              <div style="text-align:center; border-top:1.5px dashed #475569; padding-top:5px; min-width:190px; font-weight:800; color:#0F2354;">For ${escapeHtml(fromName)}</div>
+            </div>
           </div>
+
         </div>
       `;
     }
@@ -1045,13 +1140,14 @@
       ).length;
 
       const duplicateTag = existingSameCount > 0
-        ? `Duplicate Entry (#${existingSameCount + 1} — Same Bill No.)`
+        ? `Dup #${existingSameCount + 1}`
         : 'Original';
 
       const payload = {
         action: 'saveBillingDoc',
         savedVia: savedVia,
         docType: currentBillDocType,
+        serviceType: $('bill_service_type') ? $('bill_service_type').value : 'ELECTRICAL',
         inv_no: docNo,
         inv_date: $('bill_inv_date').value,
         inv_disp: $('bill_inv_disp').value.trim(),
@@ -1109,8 +1205,9 @@
         });
         const data = await res.json();
         if (data && data.status === 'ok') {
-          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-600 font-bold">✅ Saved to Google Sheet (${escapeHtml(docNo)} • ${escapeHtml(data.duplicateTag || duplicateTag)} via ${escapeHtml(savedVia)})</span>`;
-          if (showPopups) alert(`✅ ${BILL_DOC_META[currentBillDocType].label} (${docNo}) Google Sheet mein save ho gaya!\nStatus: ${data.duplicateTag || duplicateTag}`);
+          const shortStat = formatShortDupTag(data.duplicateTag || duplicateTag, false) || 'Original';
+          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-600 font-bold">✅ Saved to Google Sheet (${escapeHtml(docNo)} • ${escapeHtml(shortStat)} via ${escapeHtml(savedVia)})</span>`;
+          if (showPopups) alert(`✅ ${BILL_DOC_META[currentBillDocType].label} (${docNo}) Google Sheet mein save ho gaya!\nStatus: ${shortStat}`);
           fetchBillingRecordsFromCloud(true);
           return true;
         } else {
@@ -1167,7 +1264,6 @@
         btn.innerHTML = '⏳ Generating HD PDF...';
       }
 
-      // Fire cloud auto-save in background so PDF download starts instantly without lag
       saveBillingToGoogleSheet('PDF Download', false);
 
       const PDF_WIDTH = 720;
@@ -1292,7 +1388,6 @@
     // INSTANT CACHE-FIRST LOG REPORT + BACKGROUND CLOUD SYNC
     // =====================================================================
     async function fetchBillingRecordsFromCloud(silent = true) {
-      // 1. Render local cached records IMMEDIATELY (0ms delay)
       const localCache = JSON.parse(localStorage.getItem('ke_standalone_billing_logs') || '[]');
       if (localCache.length > 0 && allBillingRecords.length === 0) {
         allBillingRecords = localCache;
@@ -1305,7 +1400,6 @@
       }
 
       const tbody = $('billing-ledger-log-body');
-      // Only show loading text if cache is completely empty
       if (!silent && allBillingRecords.length === 0 && tbody) {
         tbody.innerHTML = '<tr><td colspan="9" class="py-5 px-4 text-center text-slate-400">Syncing logs from Google Sheet...</td></tr>';
       }
@@ -1393,35 +1487,33 @@
 
         const typeLabel = BILL_DOC_META[r.docType]?.label || r.docType;
         const key = String(r.docNo || '').trim().toLowerCase();
-        const isDuplicate = (docCounts[key] || 0) > 1 || String(r.duplicateTag || '').toLowerCase().includes('duplicate');
-        const tagText = r.duplicateTag && r.duplicateTag !== 'Original'
-          ? r.duplicateTag
-          : (isDuplicate ? 'Duplicate Bill No.' : '');
+        const isDuplicate = (docCounts[key] || 0) > 1 || String(r.duplicateTag || '').toLowerCase().includes('dup');
+        const shortDupTag = formatShortDupTag(r.duplicateTag, isDuplicate);
 
         return `
-          <tr class="${idx % 2 === 0 ? 'bg-[#f8f8ff] dark:bg-slate-900' : 'bg-white dark:bg-slate-900/60'} hover:bg-blue-50/60 dark:hover:bg-slate-800/70">
-            <td class="py-2.5 px-3 text-center font-bold">${idx + 1}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(r.lastUpdated || r.date)}</td>
-            <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${badgeColor}">${escapeHtml(typeLabel)}</span></td>
-            <td class="py-2.5 px-3 whitespace-nowrap">
+          <tr class="${idx % 2 === 0 ? 'bg-[#f8f8ff] dark:bg-slate-900' : 'bg-white dark:bg-slate-900/60'} hover:bg-blue-50/60 dark:hover:bg-slate-800/70 align-top">
+            <td class="py-2.5 px-2 text-center font-bold">${idx + 1}</td>
+            <td class="py-2.5 px-2 text-xs font-semibold text-slate-600 dark:text-slate-300 leading-snug break-words">${escapeHtml(r.lastUpdated || r.date).replace(' ', '<br>')}</td>
+            <td class="py-2.5 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold ${badgeColor}">${escapeHtml(typeLabel)}</span></td>
+            <td class="py-2.5 px-2">
               <div class="font-extrabold text-ke-navy dark:text-amber-300">${escapeHtml(r.docNo)}</div>
-              ${tagText ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">⚠️ ${escapeHtml(tagText)}</span>` : ''}
+              ${shortDupTag ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold leading-tight">⚠️ ${escapeHtml(shortDupTag)}</span>` : ''}
             </td>
-            <td class="py-2.5 px-4">
-              <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.clientName)}</div>
-              ${r.clientMobile ? `<div class="text-xs text-slate-500">📞 ${escapeHtml(r.clientMobile)}</div>` : ''}
+            <td class="py-2.5 px-2 break-words">
+              <div class="font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(r.clientName)}</div>
+              ${r.clientMobile ? `<div class="text-xs text-slate-500 mt-0.5">📞 ${escapeHtml(r.clientMobile)}</div>` : ''}
             </td>
-            <td class="py-2.5 px-3 text-xs text-slate-600 dark:text-slate-300">
-              ${r.workScope ? `<div class="font-semibold">${escapeHtml(r.workScope)}</div>` : ''}
-              ${r.clientAddress ? `<div class="text-slate-400">${escapeHtml(r.clientAddress)}</div>` : ''}
+            <td class="py-2.5 px-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed break-words">
+              ${r.workScope ? `<div class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(r.workScope)}</div>` : ''}
+              ${r.clientAddress ? `<div class="text-slate-400 mt-0.5">${escapeHtml(r.clientAddress)}</div>` : ''}
             </td>
-            <td class="py-2.5 px-3 text-center text-xs">
+            <td class="py-2.5 px-2 text-center text-xs leading-snug">
               <div class="font-bold text-slate-700 dark:text-slate-200">${escapeHtml(r.createdBy || 'Amar')}</div>
-              ${r.savedVia ? `<div class="text-[10px] text-slate-400">${escapeHtml(r.savedVia)}</div>` : ''}
+              ${r.savedVia ? `<div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(r.savedVia)}</div>` : ''}
             </td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">₹ ${formatMoney(r.grandTotal)}</td>
-            <td class="py-2.5 px-3 text-center whitespace-nowrap">
-              <button type="button" onclick="loadBillingRecordByIndex(${idx})" class="!min-h-0 !py-1.5 !px-3 !text-xs rounded-lg bg-ke-navy hover:bg-ke-navyDark text-white font-bold">Load / Edit</button>
+            <td class="py-2.5 px-2 text-right font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">₹ ${formatMoney(r.grandTotal)}</td>
+            <td class="py-2.5 px-2 text-center">
+              <button type="button" onclick="loadBillingRecordByIndex(${idx})" class="!min-h-0 !py-1.5 !px-2.5 !text-xs rounded-lg bg-ke-navy hover:bg-ke-navyDark text-white font-bold whitespace-nowrap">Load / Edit</button>
             </td>
           </tr>
         `;
@@ -1439,6 +1531,9 @@
       }
       try {
         const d = JSON.parse(rec.jsonData);
+        if (d.serviceType && $('bill_service_type')) {
+          $('bill_service_type').value = d.serviceType;
+        }
         setBillingDocType(d.docType || rec.docType || 'QUOTATION', false);
         $('bill_inv_no').value = d.inv_no || rec.docNo;
         $('bill_inv_date').value = d.inv_date || rec.date;
@@ -1482,6 +1577,7 @@
       $('bill_adv_received').value = 0;
       billItems = [{ name: '', unit: 'Nos', hsn: '8525', gst: currentBillDocType === 'INVOICE' ? 18 : 0, qty: 1, rate: 0 }];
       renderBillingTable();
+      applyAutoTermsAndConditions();
     }
 
     function toggleTheme() {
@@ -1499,7 +1595,6 @@
       loadSavedCompanyDefaults();
       renderCatalogButtons();
       setBillingDocType('QUOTATION', false);
-      renderBillingTable();
       fetchBillingRecordsFromCloud(true);
 
       await prepareBrandLogoDataUrl();
